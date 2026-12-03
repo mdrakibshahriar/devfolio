@@ -1,6 +1,7 @@
 ---
 import type { Project } from '../../types';
 import { Icon } from 'astro-icon/components';
+import { withBase } from '../../lib/utils';
 
 interface Props {
   project: Project;
@@ -9,10 +10,10 @@ const { project } = Astro.props;
 ---
 
 <article class="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition hover:-translate-y-1 hover:border-accent hover:shadow-xl">
-  <a href={`/projects/${project.slug}/`} aria-label={`View details for ${project.title}`} class="block">
+  <a href={withBase(`/projects/${project.slug}/`)} aria-label={`View details for ${project.title}`} class="block">
   <div class="aspect-[16/10] overflow-hidden border-b border-border bg-background">
     <img
-      src={project.image}
+      src={withBase(project.image)}
       alt={`${project.title} project screenshot`}
       width="800"
       height="500"

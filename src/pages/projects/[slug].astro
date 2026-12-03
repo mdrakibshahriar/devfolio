@@ -5,6 +5,7 @@ import Button from "../../components/ui/Button.astro";
 import { projects } from "../../data/projects";
 import type { Project } from "../../types";
 import { Icon } from "astro-icon/components";
+import { withBase } from "../../lib/utils";
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -29,7 +30,7 @@ const { project } = Astro.props;
     <section class="border-b border-border py-16 sm:py-20">
       <Container>
         <a
-          href="/#projects"
+          href={withBase("/#projects")}
           class="mb-8 inline-flex items-center gap-2 text-sm font-medium text-muted transition hover:text-accent"
         >
           <Icon name="tabler:arrow-left" class="size-4" />
@@ -90,7 +91,7 @@ const { project } = Astro.props;
               ]}
             >
               <img
-                src={screenshot.src}
+                src={withBase(screenshot.src)}
                 alt={screenshot.alt}
                 width="360"
                 height="640"

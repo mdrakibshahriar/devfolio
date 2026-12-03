@@ -3,6 +3,7 @@ import { Icon } from 'astro-icon/components';
 import Container from '../ui/Container.astro';
 import Button from '../ui/Button.astro';
 import { profile } from '../../data/profile';
+import { withBase } from '../../lib/utils';
 ---
 
 <section class="relative overflow-hidden py-20 sm:py-28 lg:py-36">
@@ -34,7 +35,7 @@ import { profile } from '../../data/profile';
     </div>
     <div class="reveal mx-auto w-full max-w-[340px]">
       <div class="relative aspect-square rounded-[2rem] border border-border bg-card p-3 shadow-2xl">
-        <img src="/images/profile.jpg" alt={`Portrait of ${profile.name}`} width="680" height="680" class="h-full w-full rounded-[1.45rem] object-cover" />
+        <img src={withBase('/images/profile.jpg')} alt={`Portrait of ${profile.name}`} width="680" height="680" class="h-full w-full rounded-[1.45rem] object-cover" />
         <div class="absolute -bottom-4 -right-2 rounded-xl border border-border bg-card px-4 py-3 shadow-lg">
           <p class="font-mono text-xs text-accent">Based in Bangladesh</p>
         </div>

@@ -41,3 +41,7 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Deploying to GitHub Pages
+
+The site is configured for the `mdrakibshahriar.github.io/devfolio` project page. Push to `main` to build and deploy it using GitHub Actions. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.

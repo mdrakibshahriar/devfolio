@@ -3,19 +3,20 @@ import { Icon } from "astro-icon/components";
 import Container from "../ui/Container.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
 import { profile } from "../../data/profile";
+import { withBase } from "../../lib/utils";
 
 const links = [
-  ["About", "/#about"],
-  ["Skills", "/#skills"],
-  ["Projects", "/#projects"],
-  ["Contact", "/#contact"],
+  ["About", withBase("/#about")],
+  ["Skills", withBase("/#skills")],
+  ["Projects", withBase("/#projects")],
+  ["Contact", withBase("/#contact")],
 ];
 ---
 
 <header class="sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl">
   <Container class="flex h-16 items-center justify-between">
     <a
-      href="/"
+      href={withBase("/")}
       class="font-mono text-sm font-bold tracking-tight"
       aria-label="Go to homepage"
     >
@@ -38,7 +39,7 @@ const links = [
 
     <div class="flex items-center gap-2">
       <a
-        href={profile.resume}
+        href={withBase(profile.resume)}
         class="hidden min-h-10 items-center rounded-xl border border-border px-4 text-sm font-semibold transition hover:border-accent sm:flex"
       >
         Resume
@@ -73,7 +74,7 @@ const links = [
         </a>
       ))}
       <a
-        href={profile.resume}
+        href={withBase(profile.resume)}
         class="rounded-lg px-3 py-3 text-sm font-medium text-accent"
       >
         Resume
