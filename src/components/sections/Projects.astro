@@ -1,0 +1,15 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { projects } from '../../data/projects';
+---
+
+<section id="projects" class="border-t border-border py-20 sm:py-24">
+  <Container>
+    <SectionHeading title="Featured projects" subtitle="Selected work across mobile, backend, and real-time application development." />
+    <div class="reveal grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </Container>
+</section>

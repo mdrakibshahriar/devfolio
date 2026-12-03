@@ -1,0 +1,29 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { profile } from '../../data/profile';
+---
+
+<section id="about" class="border-t border-border py-20 sm:py-24">
+  <Container>
+    <div class="reveal grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <SectionHeading title="About me" subtitle="Building with purpose, from a strong idea to a reliable product." />
+      <div class="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <p class="leading-7 text-muted">{profile.bio}</p>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-accent">Education</p>
+            <p class="mt-2 font-semibold">{profile.education}</p>
+            <p class="mt-1 text-sm text-muted">{profile.university}</p>
+          </div>
+          <div>
+            <p class="font-mono text-xs uppercase tracking-wider text-accent">Focus</p>
+            <ul class="mt-2 space-y-2 text-sm text-muted">
+              {profile.currentFocus.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

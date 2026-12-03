@@ -1,0 +1,61 @@
+---
+import { Icon } from 'astro-icon/components';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { profile } from '../../data/profile';
+
+const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID;
+const formAction = formspreeId && formspreeId !== 'your_formspree_form_id'
+  ? `https://formspree.io/f/${formspreeId}`
+  : `mailto:${profile.email}`;
+---
+
+<section id="contact" class="border-t border-border py-20 sm:py-24">
+  <Container>
+    <div class="reveal grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+      <div>
+        <SectionHeading title="Let's work together" subtitle="Have a project, an opportunity, or just want to say hello?" />
+        <div class="space-y-3">
+          <a href={`mailto:${profile.email}`} class="flex items-center gap-3 text-sm text-muted hover:text-accent">
+            <Icon name="tabler:mail" class="size-5" /> {profile.email}
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-sm text-muted hover:text-accent">
+            <Icon name="tabler:brand-github" class="size-5" /> GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-sm text-muted hover:text-accent">
+            <Icon name="tabler:brand-linkedin" class="size-5" /> LinkedIn
+          </a>
+        </div>
+      </div>
+      <form
+        action={formAction}
+        method="POST"
+        data-contact-form
+        class="rounded-2xl border border-border bg-card p-5 sm:p-7"
+      >
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="text-sm font-medium">
+            Name
+            <input name="name" required autocomplete="name" class="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-3 text-foreground" />
+          </label>
+          <label class="text-sm font-medium">
+            Email
+            <input type="email" name="email" required autocomplete="email" class="mt-2 min-h-11 w-full rounded-xl border border-border bg-background px-3 text-foreground" />
+          </label>
+        </div>
+        <label class="mt-5 block text-sm font-medium">
+          Message
+          <textarea name="message" required rows="5" class="mt-2 w-full resize-y rounded-xl border border-border bg-background px-3 py-3 text-foreground"></textarea>
+        </label>
+        <button type="submit" class="mt-5 min-h-11 rounded-xl border border-accent bg-accent px-5 text-sm font-semibold text-white transition hover:border-accent-hover hover:bg-accent-hover disabled:cursor-wait disabled:opacity-70">
+          Send Message
+        </button>
+        <p data-form-status aria-live="polite"></p>
+      </form>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import '../../scripts/contact';
+</script>

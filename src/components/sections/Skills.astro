@@ -1,0 +1,22 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import SkillBadge from '../ui/SkillBadge.astro';
+import { skillGroups } from '../../data/skills';
+---
+
+<section id="skills" class="border-t border-border py-20 sm:py-24">
+  <Container>
+    <SectionHeading title="Skills" subtitle="Tools and technologies I use to turn ideas into working products." />
+    <div class="reveal grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {skillGroups.map((group) => (
+        <article class="rounded-2xl border border-border bg-card p-5">
+          <h3 class="mb-4 font-mono text-sm font-semibold text-accent">{group.title}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.skills.map((skill) => <SkillBadge name={skill} />)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
